@@ -48,7 +48,7 @@ function Root() {
           </p>
         </header>
         <Outlet />
-        {/* Published pages are plain HTML, so <HeadContent> and its script preloads are left out too.
+        {/* Published pages are plain HTML without React, so <HeadContent> and its script preloads are left out too.
             Scripts only run hot reload during development. */}
         {import.meta.env.DEV && <Scripts />}
       </body>

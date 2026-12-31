@@ -41,7 +41,7 @@ npm run dev      # http://localhost:3140
 npm run check    # types, tests and build
 ```
 
-TanStack Start prerenders every page into `dist/client`. The published pages are static HTML and need no server or client-side JavaScript.
+TanStack Start prerenders every page into `dist/client`. The published pages are static HTML and need no server. The only client-side JavaScript is `src/endless.js`, which loads older updates into the home page while scrolling. Without it, as on the dev server, the home page links to them. Use `npm run build && npm run preview` to try it.
 
 ## Deployment
 

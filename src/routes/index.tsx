@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { UpdateArticle } from '../components/update'
+import endless from '../endless.js?url&no-inline'
 import { formatRange, updates } from '../lib/content'
 
 export const Route = createFileRoute('/')({ component: Home })
@@ -35,6 +36,8 @@ function Home() {
           </ul>
         </section>
       )}
+      {/* During development React rebuilds the page and would drop the updates this adds. */}
+      {!import.meta.env.DEV && <script type="module" src={endless} />}
     </main>
   )
 }

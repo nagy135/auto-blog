@@ -43,7 +43,8 @@ writeFileSync(join(root, '.draft/review.html'), html)
 
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  // Without JavaScript the page doesn't load older updates, so the screenshot shows only the latest.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false })
   await page.route('**/*', (route) => {
     let file = join(site, decodeURIComponent(new URL(route.request().url()).pathname))
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')

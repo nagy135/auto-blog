@@ -193,8 +193,18 @@ a {
   }
 }
 
+.page > article + article,
 .earlier {
   margin-top: 6rem;
+}
+
+.earlier.loading > * {
+  display: none;
+}
+
+.earlier.loading::after {
+  content: 'Loading older updates…';
+  color: var(--faded);
 }
 
 .earlier h2 {
