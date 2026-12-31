@@ -113,15 +113,15 @@ python3 skills/auto-blog/scripts/collect.py stamp
 bash scripts/preview.sh
 ```
 
-`stamp` moves `lastUpdatedAt` to the end of this run, as part of the draft. `preview.sh` checks and builds the site and prints an approval code. Read `.draft/content.diff` in full yourself, and check it once more for private details.
+`stamp` moves `lastUpdatedAt` to the end of this run, as part of the draft. `preview.sh` checks and builds the site, writes `.draft/review.html` with a screenshot of the page and the complete text diff, and prints an approval code. Read `.draft/content.diff` in full yourself, look at `.draft/page.jpg`, and check both once more for private details.
 
-Then show Viktor, in this order:
+Then end the turn with a reply that shows Viktor:
 
 1. **What we worked on:** the period, then one line per project. Add what you left out and why, the `heldBack` counts, and any project whose repo is private.
-2. **The diff:** the complete `.draft/content.diff` in a `diff` code block, sent with `send_to_user`. Split it over several messages if it exceeds the limit. Never shorten it.
-3. **The page:** take a full-page screenshot of the built site (`npm run preview` serves it on `http://127.0.0.1:3141`) and show it inline, so the pictures are reviewed too. Stop the server afterwards.
+2. **The page and the diff:** render `.draft/review.html` inline with `html_preview` and `html_render`. Never shorten or retype the diff. Without those tools, link the file.
+3. **The question:** publish, change something, or discard.
 
-Ask with `AskUserQuestion`: publish, change something, or discard. Without that tool, ask in the reply and end the turn. For changes, edit and repeat this step. To discard, run `git reset -q -- content public/media`, restore the tracked files with `git restore content public/media`, and delete only this draft's new folders.
+For changes, edit and repeat this step. To discard, run `git reset -q -- content public/media`, restore the tracked files with `git restore content public/media`, and delete only this draft's new folders.
 
 ## 7. Publish
 
