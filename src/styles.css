@@ -80,11 +80,12 @@ a {
 }
 
 .wordmark text {
-  fill: none;
+  /* The fill sits on top of the stroke and hides where the font's own outlines overlap. */
+  fill: var(--denim);
+  paint-order: stroke;
   stroke: #f0a63a;
-  stroke-width: 3;
-  stroke-dasharray: 9 5;
-  stroke-linecap: round;
+  stroke-width: 7;
+  stroke-dasharray: 10 6;
   font: 800 138px var(--display);
 }
 
@@ -157,8 +158,16 @@ a {
 
 .media {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  align-items: start;
   margin-top: 1.5rem;
+}
+
+/* One large picture, then a pair. With only two, both are large. */
+.media > :first-child,
+.media > :nth-child(2):last-child {
+  grid-column: 1 / -1;
 }
 
 .media img,
@@ -166,7 +175,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 36rem;
+  max-height: 30rem;
   object-fit: contain;
   object-position: left top;
   border-radius: 6px;

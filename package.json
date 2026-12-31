@@ -12,7 +12,7 @@
     "preview": "python3 -m http.server 3141 --bind 127.0.0.1 --directory dist/client",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'tests/*.test.ts' && python3 -m unittest discover -s skills/auto-blog/tests",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run typecheck && npm test && npm run build && diff -r public/media dist/client/media"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.1",
