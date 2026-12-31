@@ -21,7 +21,7 @@ git diff --cached --quiet || git commit --quiet -m "docs(updates): publish work 
 git push --quiet origin master
 
 release="$root/releases/$(git rev-parse --short HEAD)-$(date -u +%Y%m%d%H%M%S)"
-COPYFILE_DISABLE=1 tar -C dist/client -cf - . | ssh -o BatchMode=yes "$host" "
+COPYFILE_DISABLE=1 tar --no-xattrs -C dist/client -cf - . | ssh -o BatchMode=yes "$host" "
   set -eu
   mkdir '$release'
   tar -C '$release' -xf -
