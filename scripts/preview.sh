@@ -7,8 +7,8 @@ npm run --silent check >.draft/check.log 2>&1 || { tail -40 .draft/check.log >&2
 git add --intent-to-add -- content public/media
 git --no-pager diff --stat -- content public/media
 git --no-pager diff -- content >.draft/content.diff
-node scripts/review.mjs
+node scripts/review.ts
 echo
-echo "Text diff: $PWD/.draft/content.diff"
-echo "Review page: $PWD/.draft/review.html"
+echo "Raw text diff: $PWD/.draft/content.diff"
+echo "Visual diff: $PWD/.draft/review.html"
 echo "Approval code: $(bash scripts/draft-digest.sh)"
