@@ -1,0 +1,5 @@
+{
+  "url": "https://autoblog.infiniter.tech",
+  "deployHost": "infiniter@nixpi.tail6650cb.ts.net",
+  "deployRoot": "/var/www/auto-blog"
+}

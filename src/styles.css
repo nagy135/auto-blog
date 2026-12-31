@@ -1,0 +1,208 @@
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+/* Jeans: an indigo yoke on chambray cloth, held together with one orange topstitch. */
+:root {
+  --cloth: #e6ecf4;
+  --denim: #24356b;
+  --ink: #17224a;
+  --faded: #4a5a86;
+  --thread: #dc8414;
+  --link: #24439c;
+  --display: 'Gabarito Variable', system-ui, sans-serif;
+  --text: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cloth: #131c3b;
+    --denim: #24356b;
+    --ink: #e3e9f7;
+    --faded: #a5b2d6;
+    --thread: #f0a63a;
+    --link: #a9c1ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cloth);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--text);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 4px;
+}
+
+.yoke {
+  padding: 2rem var(--gutter) 2.5rem;
+  background: var(--denim);
+  color: #dfe7fa;
+}
+
+.yoke p {
+  max-width: 34rem;
+}
+
+.wordmark {
+  display: block;
+  width: min(100%, 34rem);
+  margin-left: -0.25rem;
+}
+
+.wordmark svg {
+  display: block;
+  width: 100%;
+}
+
+.wordmark text {
+  fill: none;
+  stroke: #f0a63a;
+  stroke-width: 3;
+  stroke-dasharray: 9 5;
+  stroke-linecap: round;
+  font: 800 138px var(--display);
+}
+
+.page {
+  max-width: 82rem;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) 6rem;
+}
+
+.intro {
+  max-width: 44rem;
+}
+
+.intro h1,
+.page > h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+}
+
+.intro h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.intro h1 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.range {
+  margin-top: 0.5rem;
+  color: var(--faded);
+}
+
+.prose {
+  margin-top: 1rem;
+  max-width: 38rem;
+}
+
+.prose > * + * {
+  margin-top: 0.9rem;
+}
+
+.prose ul {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+}
+
+.prose code {
+  font-size: 0.9em;
+}
+
+/* The seam runs down the left edge and joins one project to the next. */
+.project {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  background: repeating-linear-gradient(var(--thread) 0 11px, transparent 11px 18px) left / 3px 100% no-repeat;
+}
+
+.project h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.media {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36rem;
+  object-fit: contain;
+  object-position: left top;
+  border-radius: 6px;
+}
+
+@media (min-width: 60rem) {
+  .with-media {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .with-media .media {
+    margin-top: 0.4rem;
+  }
+}
+
+.earlier {
+  margin-top: 6rem;
+}
+
+.earlier h2 {
+  font-size: 2.1rem;
+}
+
+.earlier ul {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier li + li {
+  margin-top: 2rem;
+}
+
+.earlier a {
+  font: 600 1.35rem/1.2 var(--display);
+}

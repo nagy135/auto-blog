@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Blog"
+  short_description: "Turn recent threads into a reviewed blog update"
+  default_prompt: "Use $auto-blog to show what we worked on since the last update and draft the next one."
