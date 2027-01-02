@@ -25,7 +25,10 @@ function ProjectSection({ project, folder }: { project: Project; folder: string 
   return (
     <section id={project.slug} className={project.media.length > 0 ? 'project with-media' : 'project'}>
       <div className="words">
-        <h2>{project.project}</h2>
+        <h2>
+          {/* Points to the update's own page, because the home page moves on to the next update. */}
+          <a href={`/updates/${folder}/#${project.slug}`}>{project.project}</a>
+        </h2>
         <div className="prose" dangerouslySetInnerHTML={{ __html: project.html }} />
         {(project.site || project.repo) && (
           <p className="links">

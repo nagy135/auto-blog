@@ -11,7 +11,8 @@ export default defineConfig({
         crawlLinks: true,
         failOnError: true,
         // Pictures link to themselves. Crawling those links would overwrite the files with text.
-        filter: ({ path }) => !path.startsWith('/media/'),
+        // Links to a project lead to a page that is already written.
+        filter: ({ path }) => !path.startsWith('/media/') && !path.includes('#'),
       },
     }),
     viteReact(),

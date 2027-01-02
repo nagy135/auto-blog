@@ -104,12 +104,14 @@ a {
   font-weight: 700;
 }
 
-.intro h1 a {
+.intro h1 a,
+.project h2 a {
   color: inherit;
   text-decoration: none;
 }
 
-.intro h1 a:hover {
+.intro h1 a:hover,
+.project h2 a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
@@ -140,6 +142,7 @@ a {
 /* The seam runs down the left edge and joins one project to the next. */
 .project {
   margin-top: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 1.5rem;
   padding-left: clamp(1.25rem, 3vw, 2.5rem);
   background: repeating-linear-gradient(var(--thread) 0 11px, transparent 11px 18px) left / 3px 100% no-repeat;
 }
